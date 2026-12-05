@@ -3,7 +3,7 @@
     "api_base_url": "https://api.openai.com",
     "description": "GPT-5 language model",
     "details": {
-      "context_length": 1050000,
+      "context_length": 400000,
       "litellm_provider": "openai",
       "max_input_tokens": 272000,
       "max_output_tokens": 128000,
