@@ -31,7 +31,7 @@
     "pricing_note": "$2 / $8 / $0.5 per 1M input/output/cached tokens",
     "provider_display_name": "OpenAI",
     "service_type": "llm",
-    "status": "ready",
+    "status": "deprecated",
     "supports_tools": true
   }
 }
