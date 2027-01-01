@@ -34,7 +34,7 @@
     scripts/update_params.py rebuilds list_price on the nightly populate run
     and would drop a hand-edited description within a day. #}
 {%- set _rate = (' | usage is billed by ' ~ provider_display_name ~ ' directly at ' ~ pricing_note) if pricing_note else '' %}
-  "list_price": {{ dict(list_price, description='Free ~ BYOK' ~ _rate) | tojson }},
+  "list_price": {{ list_price | merge({"description": 'Free ~ BYOK' ~ _rate}) | tojson }},
 {%- endif %}
   "user_access_interfaces": {
     "provider_api": {
@@ -64,7 +64,7 @@
           function tools in Chat Completions unless reasoning_effort is
           'none', so declaring tools there would fail the canonical
           example exactly like a customer's first call. -#}
-      "tools": {{ supports_tools | default(true) | tojson }},
+      "tools": {{ (true if supports_tools | default(none) is none else supports_tools) | tojson }},
       "sleep": 5
     },
     {#- Sibling override, merged over the collection by title: replaces the
